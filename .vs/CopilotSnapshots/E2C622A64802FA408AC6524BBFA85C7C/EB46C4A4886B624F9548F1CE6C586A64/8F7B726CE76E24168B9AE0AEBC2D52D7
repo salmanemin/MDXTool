@@ -1,0 +1,122 @@
+﻿using System;
+using System.Diagnostics;
+using System.Windows;
+
+namespace MDXTool
+{
+    public partial class MainWindow : Window
+    {
+        public MainWindow()
+        {
+            InitializeComponent();
+        }
+
+        private async void ScanADB_Click(
+            object sender,
+            RoutedEventArgs e)
+        {
+            DeviceStatus.Text = "Scanning...";
+
+            try
+            {
+                ProcessStartInfo startInfo = new ProcessStartInfo
+                {
+                    FileName = "adb.exe",
+                    Arguments = "devices -l",
+                    UseShellExecute = false,
+                    RedirectStandardOutput = true,
+                    RedirectStandardError = true,
+                    CreateNoWindow = true
+                };
+
+                using Process process = new Process();
+                process.StartInfo = startInfo;
+
+                process.Start();
+
+                string output = await process.StandardOutput.ReadToEndAsync();
+                string error = await process.StandardError.ReadToEndAsync();
+
+                await process.WaitForExitAsync();
+
+                if (process.ExitCode != 0)
+                {
+                    DeviceStatus.Text = "ADB Error: " + error;
+                    return;
+                }
+
+                string[] lines = output.Split(
+                    new[] { '\r', '\n' },
+                    StringSplitOptions.RemoveEmptyEntries
+                );
+
+                bool found = false;
+
+                foreach (string line in lines)
+                {
+                    if (line.StartsWith("List of devices"))
+                        continue;
+
+                    string[] parts = line.Split(
+                        new[] { ' ', '\t' },
+                        StringSplitOptions.RemoveEmptyEntries
+                    );
+
+                    if (parts.Length < 2)
+                        continue;
+
+                    string serial = parts[0];
+                    string state = parts[1];
+
+                    if (state == "device")
+                    {
+                        string model = "Unknown Device";
+
+                        foreach (string part in parts)
+                        {
+                            if (part.StartsWith("model:"))
+                            {
+                                model = part.Substring(6)
+                                             .Replace("_", " ");
+                                break;
+                            }
+                        }
+
+                        DeviceStatus.Text =
+                            model + " | " + serial + " | Connected";
+
+                        found = true;
+                        break;
+                    }
+
+                    if (state == "unauthorized")
+                    {
+                        DeviceStatus.Text =
+                            "Device detected | Authorization required";
+
+                        found = true;
+                        break;
+                    }
+
+                    if (state == "offline")
+                    {
+                        DeviceStatus.Text =
+                            "Device detected | Offline";
+
+                        found = true;
+                        break;
+                    }
+                }
+
+                if (!found)
+                {
+                    DeviceStatus.Text = "No ADB device detected";
+                }
+            }
+            catch (Exception ex)
+            {
+                DeviceStatus.Text = "Error: " + ex.Message;
+            }
+        }
+    }
+}
