@@ -5,6 +5,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Media;
+using System.Windows.Navigation;
 using MDXTool.Services;
 
 namespace MDXTool
@@ -220,6 +221,15 @@ namespace MDXTool
         {
             TerminalOutput.Clear();
             Log("Operation log cleared.");
+        }
+
+        private void DeveloperLink_RequestNavigate(object sender, RequestNavigateEventArgs e)
+        {
+            Process.Start(new ProcessStartInfo(e.Uri.AbsoluteUri)
+            {
+                UseShellExecute = true
+            });
+            e.Handled = true;
         }
     }
 }
