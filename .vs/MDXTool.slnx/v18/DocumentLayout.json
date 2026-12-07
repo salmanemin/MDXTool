@@ -3,18 +3,59 @@
   "WorkspaceRootPath": "C:\\Users\\ASUS\\source\\repos\\MDXTool\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{ED0B313F-80ED-2F47-3F81-1D0BC4302C5D}|MDXTool\\MDXTool.csproj|c:\\users\\asus\\source\\repos\\mdxtool\\mdxtool\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{ED0B313F-80ED-2F47-3F81-1D0BC4302C5D}|MDXTool\\MDXTool.csproj|solutionrelative:mdxtool\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\ASUS\\.copilot\\plans\\plan-redesign-samsung-and-redmi-navigation-menus.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|MarkdownSecurePreview"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\ASUS\\.copilot\\plans\\plan-fix-wpf-icon-asset-resolution.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|MarkdownSecurePreview"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{ED0B313F-80ED-2F47-3F81-1D0BC4302C5D}|MDXTool\\MDXTool.csproj|c:\\users\\asus\\source\\repos\\mdxtool\\mdxtool\\assets\\mdxtool.ico||{177559E0-D141-11D0-92DF-00A0C9138C45}",
+      "RelativeMoniker": "D:0:0:{ED0B313F-80ED-2F47-3F81-1D0BC4302C5D}|MDXTool\\MDXTool.csproj|solutionrelative:mdxtool\\assets\\mdxtool.ico||{177559E0-D141-11D0-92DF-00A0C9138C45}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{ED0B313F-80ED-2F47-3F81-1D0BC4302C5D}|MDXTool\\MDXTool.csproj|c:\\users\\asus\\source\\repos\\mdxtool\\mdxtool\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{ED0B313F-80ED-2F47-3F81-1D0BC4302C5D}|MDXTool\\MDXTool.csproj|solutionrelative:mdxtool\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{ED0B313F-80ED-2F47-3F81-1D0BC4302C5D}|MDXTool\\MDXTool.csproj|c:\\users\\asus\\source\\repos\\mdxtool\\mdxtool\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{ED0B313F-80ED-2F47-3F81-1D0BC4302C5D}|MDXTool\\MDXTool.csproj|solutionrelative:mdxtool\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\ASUS\\.copilot\\plans\\plan-prepare-mdx-tool-v0.1.0-beta.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|MarkdownSecurePreview"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\ASUS\\.copilot\\plans\\plan-fix-mainwindow-build-errors.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|MarkdownSecurePreview"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\ASUS\\AppData\\Local\\Temp\\.vsdbgsrc\\4deff11bceba094132da15ad863a9f1a4433f10ef4bcf6884bb2d00ae83a1ae0\\XamlReader.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{ED0B313F-80ED-2F47-3F81-1D0BC4302C5D}|MDXTool\\MDXTool.csproj|c:\\users\\asus\\source\\repos\\mdxtool\\mdxtool\\services\\adbservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{ED0B313F-80ED-2F47-3F81-1D0BC4302C5D}|MDXTool\\MDXTool.csproj|solutionrelative:mdxtool\\services\\adbservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{ED0B313F-80ED-2F47-3F81-1D0BC4302C5D}|MDXTool\\MDXTool.csproj|c:\\users\\asus\\source\\repos\\mdxtool\\mdxtool\\mdxtool.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{ED0B313F-80ED-2F47-3F81-1D0BC4302C5D}|MDXTool\\MDXTool.csproj|solutionrelative:mdxtool\\mdxtool.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\ASUS\\source\\repos\\MDXTool\\README.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:README.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\ASUS\\source\\repos\\MDXTool\\.gitignore||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:.gitignore||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\ASUS\\source\\repos\\MDXTool\\LICENSE||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:LICENSE||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\ASUS\\source\\repos\\MDXTool\\THIRD-PARTY-NOTICES.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:THIRD-PARTY-NOTICES.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\ASUS\\source\\repos\\MDXTool\\CHANGELOG.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CHANGELOG.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
     }
   ],
   "DocumentGroupContainers": [
@@ -24,11 +65,175 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 12,
           "Children": [
             {
               "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "plan-redesign-samsung-and-redmi-navigation-menus.md [Preview]",
+              "DocumentMoniker": "C:\\Users\\ASUS\\.copilot\\plans\\plan-redesign-samsung-and-redmi-navigation-menus.md",
+              "RelativeDocumentMoniker": "..\\..\\..\\.copilot\\plans\\plan-redesign-samsung-and-redmi-navigation-menus.md",
+              "ToolTip": "C:\\Users\\ASUS\\.copilot\\plans\\plan-redesign-samsung-and-redmi-navigation-menus.md [Preview]",
+              "RelativeToolTip": "..\\..\\..\\.copilot\\plans\\plan-redesign-samsung-and-redmi-navigation-menus.md [Preview]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-12-07T11:40:25.724Z",
+              "EditorCaption": " [Preview]"
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 2,
+              "Title": "plan-fix-wpf-icon-asset-resolution.md [Preview]",
+              "DocumentMoniker": "C:\\Users\\ASUS\\.copilot\\plans\\plan-fix-wpf-icon-asset-resolution.md",
+              "RelativeDocumentMoniker": "..\\..\\..\\.copilot\\plans\\plan-fix-wpf-icon-asset-resolution.md",
+              "ToolTip": "C:\\Users\\ASUS\\.copilot\\plans\\plan-fix-wpf-icon-asset-resolution.md [Preview]",
+              "RelativeToolTip": "..\\..\\..\\.copilot\\plans\\plan-fix-wpf-icon-asset-resolution.md [Preview]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-12-07T11:32:13.152Z",
+              "EditorCaption": " [Preview]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "MDXTool.ico - Icon [64x64, 32 bit, PNG]",
+              "DocumentMoniker": "C:\\Users\\ASUS\\source\\repos\\MDXTool\\MDXTool\\Assets\\MDXTool.ico",
+              "RelativeDocumentMoniker": "MDXTool\\Assets\\MDXTool.ico",
+              "ToolTip": "C:\\Users\\ASUS\\source\\repos\\MDXTool\\MDXTool\\Assets\\MDXTool.ico - Icon [64x64, 32 bit, PNG]",
+              "RelativeToolTip": "MDXTool\\Assets\\MDXTool.ico - Icon [64x64, 32 bit, PNG]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001525|",
+              "WhenOpened": "2026-12-07T11:22:26.402Z",
+              "EditorCaption": " - Icon [64x64, 32 bit, PNG]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "plan-prepare-mdx-tool-v0.1.0-beta.md [Preview]",
+              "DocumentMoniker": "C:\\Users\\ASUS\\.copilot\\plans\\plan-prepare-mdx-tool-v0.1.0-beta.md",
+              "RelativeDocumentMoniker": "..\\..\\..\\.copilot\\plans\\plan-prepare-mdx-tool-v0.1.0-beta.md",
+              "ToolTip": "C:\\Users\\ASUS\\.copilot\\plans\\plan-prepare-mdx-tool-v0.1.0-beta.md [Preview]",
+              "RelativeToolTip": "..\\..\\..\\.copilot\\plans\\plan-prepare-mdx-tool-v0.1.0-beta.md [Preview]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-12-07T11:21:10.263Z",
+              "EditorCaption": " [Preview]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "THIRD-PARTY-NOTICES.md",
+              "DocumentMoniker": "C:\\Users\\ASUS\\source\\repos\\MDXTool\\THIRD-PARTY-NOTICES.md",
+              "RelativeDocumentMoniker": "THIRD-PARTY-NOTICES.md",
+              "ToolTip": "C:\\Users\\ASUS\\source\\repos\\MDXTool\\THIRD-PARTY-NOTICES.md",
+              "RelativeToolTip": "THIRD-PARTY-NOTICES.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-12-07T11:19:12.712Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "LICENSE",
+              "DocumentMoniker": "C:\\Users\\ASUS\\source\\repos\\MDXTool\\LICENSE",
+              "RelativeDocumentMoniker": "LICENSE",
+              "ToolTip": "C:\\Users\\ASUS\\source\\repos\\MDXTool\\LICENSE",
+              "RelativeToolTip": "LICENSE",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-12-07T11:19:12.666Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "MDXTool",
+              "DocumentMoniker": "C:\\Users\\ASUS\\source\\repos\\MDXTool\\MDXTool\\MDXTool.csproj",
+              "RelativeDocumentMoniker": "MDXTool\\MDXTool.csproj",
+              "ToolTip": "C:\\Users\\ASUS\\source\\repos\\MDXTool\\MDXTool\\MDXTool.csproj",
+              "RelativeToolTip": "MDXTool\\MDXTool.csproj",
+              "ViewState": "AgIAABUAAAAAAAAAAABBwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-12-07T11:18:38.056Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "MainWindow.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\ASUS\\source\\repos\\MDXTool\\MDXTool\\MainWindow.xaml.cs",
+              "RelativeDocumentMoniker": "MDXTool\\MainWindow.xaml.cs",
+              "ToolTip": "C:\\Users\\ASUS\\source\\repos\\MDXTool\\MDXTool\\MainWindow.xaml.cs",
+              "RelativeToolTip": "MDXTool\\MainWindow.xaml.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAowBQAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-31T20:04:33.284Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": ".gitignore",
+              "DocumentMoniker": "C:\\Users\\ASUS\\source\\repos\\MDXTool\\.gitignore",
+              "RelativeDocumentMoniker": ".gitignore",
+              "ToolTip": "C:\\Users\\ASUS\\source\\repos\\MDXTool\\.gitignore",
+              "RelativeToolTip": ".gitignore",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-12-07T11:19:12.606Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "README.md",
+              "DocumentMoniker": "C:\\Users\\ASUS\\source\\repos\\MDXTool\\README.md",
+              "RelativeDocumentMoniker": "README.md",
+              "ToolTip": "C:\\Users\\ASUS\\source\\repos\\MDXTool\\README.md",
+              "RelativeToolTip": "README.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-12-07T11:19:12.475Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "CHANGELOG.md",
+              "DocumentMoniker": "C:\\Users\\ASUS\\source\\repos\\MDXTool\\CHANGELOG.md",
+              "RelativeDocumentMoniker": "CHANGELOG.md",
+              "ToolTip": "C:\\Users\\ASUS\\source\\repos\\MDXTool\\CHANGELOG.md",
+              "RelativeToolTip": "CHANGELOG.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-12-07T11:19:12.758Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "AdbService.cs",
+              "DocumentMoniker": "C:\\Users\\ASUS\\source\\repos\\MDXTool\\MDXTool\\Services\\AdbService.cs",
+              "RelativeDocumentMoniker": "MDXTool\\Services\\AdbService.cs",
+              "ToolTip": "C:\\Users\\ASUS\\source\\repos\\MDXTool\\MDXTool\\Services\\AdbService.cs",
+              "RelativeToolTip": "MDXTool\\Services\\AdbService.cs",
+              "ViewState": "AgIAAAEAAAAAAAAAAIBJwH8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-07T11:15:51.221Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "MainWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\ASUS\\source\\repos\\MDXTool\\MDXTool\\MainWindow.xaml",
+              "RelativeDocumentMoniker": "MDXTool\\MainWindow.xaml",
+              "ToolTip": "C:\\Users\\ASUS\\source\\repos\\MDXTool\\MDXTool\\MainWindow.xaml",
+              "RelativeToolTip": "MDXTool\\MainWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-10-31T20:04:35.964Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
               "Title": "plan-fix-mainwindow-build-errors.md [Preview]",
               "DocumentMoniker": "C:\\Users\\ASUS\\.copilot\\plans\\plan-fix-mainwindow-build-errors.md",
               "RelativeDocumentMoniker": "..\\..\\..\\.copilot\\plans\\plan-fix-mainwindow-build-errors.md",
@@ -40,31 +245,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "MainWindow.xaml",
-              "DocumentMoniker": "C:\\Users\\ASUS\\source\\repos\\MDXTool\\MDXTool\\MainWindow.xaml",
-              "RelativeDocumentMoniker": "MDXTool\\MainWindow.xaml",
-              "ToolTip": "C:\\Users\\ASUS\\source\\repos\\MDXTool\\MDXTool\\MainWindow.xaml",
-              "RelativeToolTip": "MDXTool\\MainWindow.xaml",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-10-31T20:04:35.964Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "MainWindow.xaml.cs",
-              "DocumentMoniker": "C:\\Users\\ASUS\\source\\repos\\MDXTool\\MDXTool\\MainWindow.xaml.cs",
-              "RelativeDocumentMoniker": "MDXTool\\MainWindow.xaml.cs",
-              "ToolTip": "C:\\Users\\ASUS\\source\\repos\\MDXTool\\MDXTool\\MainWindow.xaml.cs",
-              "RelativeToolTip": "MDXTool\\MainWindow.xaml.cs",
-              "ViewState": "AgIAAOMAAAAAAAAAAAAowBYBAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-31T20:04:33.284Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 7,
               "Title": "XamlReader.cs",
               "DocumentMoniker": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\.vsdbgsrc\\4deff11bceba094132da15ad863a9f1a4433f10ef4bcf6884bb2d00ae83a1ae0\\XamlReader.cs",
               "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\Temp\\.vsdbgsrc\\4deff11bceba094132da15ad863a9f1a4433f10ef4bcf6884bb2d00ae83a1ae0\\XamlReader.cs",

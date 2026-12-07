@@ -1,0 +1,12 @@
+# Visual Studio
+.vs/
+*.user
+
+# Build output
+**/bin/
+**/obj/
+publish/
+
+# OS files
+.DS_Store
+Thumbs.db

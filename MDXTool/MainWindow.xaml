@@ -2,262 +2,190 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="MDX Tool"
-        Height="720"
-        Width="1200"
-        MinHeight="600"
-        MinWidth="950"
+        Height="760"
+        Width="1220"
+        MinHeight="620"
+        MinWidth="980"
         Background="#0D1117"
         Foreground="#E6EDF3"
-        WindowStartupLocation="CenterScreen">
-
+        WindowStartupLocation="CenterScreen"
+         Icon="pack://siteoforigin:,,,/Assets/MDXTool.ico">
     <Window.Resources>
         <Style x:Key="ToolButton" TargetType="Button">
             <Setter Property="Background" Value="#21262D"/>
             <Setter Property="Foreground" Value="#E6EDF3"/>
             <Setter Property="BorderBrush" Value="#30363D"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="Padding" Value="15"/>
-            <Setter Property="Margin" Value="5"/>
-            <Setter Property="MinHeight" Value="55"/>
+            <Setter Property="Padding" Value="14,11"/>
+            <Setter Property="Margin" Value="0,0,10,10"/>
+            <Setter Property="MinHeight" Value="48"/>
             <Setter Property="FontSize" Value="13"/>
             <Setter Property="Cursor" Value="Hand"/>
         </Style>
+        <Style x:Key="NavigationButton" TargetType="Button" BasedOn="{StaticResource ToolButton}">
+            <Setter Property="Background" Value="#1B222C"/>
+            <Setter Property="BorderBrush" Value="#303B4A"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="12,10"/>
+            <Setter Property="Margin" Value="0,0,8,8"/>
+            <Setter Property="MinHeight" Value="44"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="NavigationBorder"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="4"
+                                SnapsToDevicePixels="True">
+                            <ContentPresenter Margin="{TemplateBinding Padding}"
+                                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                              RecognizesAccessKey="True"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="NavigationBorder" Property="Background" Value="#263241"/>
+                                <Setter TargetName="NavigationBorder" Property="BorderBrush" Value="#58A6FF"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="NavigationBorder" Property="Background" Value="#1F6FEB"/>
+                                <Setter TargetName="NavigationBorder" Property="BorderBrush" Value="#79C0FF"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="NavigationBorder" Property="Opacity" Value="0.5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="PrimaryButton" TargetType="Button" BasedOn="{StaticResource ToolButton}">
+            <Setter Property="Background" Value="#238636"/>
+            <Setter Property="BorderBrush" Value="#2EA043"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+        <Style x:Key="SectionTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#58A6FF"/>
+            <Setter Property="Margin" Value="0,0,0,10"/>
+        </Style>
     </Window.Resources>
 
-    <Grid Margin="16">
+    <Grid Margin="20">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="330"/>
+            <ColumnDefinition Width="360"/>
         </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
 
-        <!-- Main Area -->
-        <Grid Grid.Column="0" Margin="0,0,14,0">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="65"/>
-                <RowDefinition Height="*"/>
-                <RowDefinition Height="30"/>
-            </Grid.RowDefinitions>
-
-            <!-- Header -->
-            <DockPanel Grid.Row="0">
-                <StackPanel>
-                    <TextBlock Text="MDX TOOL"
-                               FontSize="25"
-                               FontWeight="Bold"
-                               Foreground="#58A6FF"/>
-
-                    <TextBlock Text="Mobile Device eXpert Tool"
-                               Foreground="#8B949E"
-                               FontSize="11"/>
-                </StackPanel>
-
-                <TextBlock Text="v0.1.0 BETA"
-                           Foreground="#8B949E"
-                           HorizontalAlignment="Right"
-                           VerticalAlignment="Center"/>
-            </DockPanel>
-
-            <!-- Tabs -->
-            <TabControl Grid.Row="1"
-                        Background="#161B22"
-                        BorderBrush="#30363D"
-                        Foreground="#E6EDF3">
-
-                <!-- ALL -->
-                <TabItem Header="ALL">
-                    <ScrollViewer VerticalScrollBarVisibility="Auto">
-                        <StackPanel Margin="16">
-
-                            <TextBlock Text="ADB DEVICE SCANNER"
-                                       FontWeight="Bold"
-                                       Foreground="#58A6FF"
-                                       Margin="0,0,0,8"/>
-
-                            <Border Background="#21262D"
-                                    BorderBrush="#30363D"
-                                    BorderThickness="1"
-                                    CornerRadius="6"
-                                    Padding="12">
-
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                    </Grid.ColumnDefinitions>
-
-                                    <TextBlock x:Name="DeviceStatus"
-                                               Text="No device detected"
-                                               VerticalAlignment="Center"
-                                               Foreground="#8B949E"
-                                               TextWrapping="Wrap"/>
-
-                                    <Button Grid.Column="1"
-                                            Content="SCAN ADB"
-                                            Click="ScanADB_Click"
-                                            Padding="15,8"
-                                            Background="#238636"
-                                            Foreground="White"
-                                            BorderThickness="0"
-                                            Margin="10,0,0,0"/>
-                                </Grid>
-                            </Border>
-
-                            <TextBlock Text="GENERAL TOOLS"
-                                       FontWeight="Bold"
-                                       Foreground="#58A6FF"
-                                       Margin="0,25,0,10"/>
-
-                            <UniformGrid Columns="2">
-                                <Button Content="Read Info"
-                                        Click="ReadInfo_Click"
-                                        Style="{StaticResource ToolButton}"/>
-
-                                <Button Content="Restart"
-                                        Click="Restart_Click"
-                                        Style="{StaticResource ToolButton}"/>
-
-                                <Button Content="Power Off"
-                                        Click="PowerOff_Click"
-                                        Style="{StaticResource ToolButton}"/>
-
-                                <Button Content="Device Detection"
-                                        Click="ScanADB_Click"
-                                        Style="{StaticResource ToolButton}"/>
-                            </UniformGrid>
-
-                        </StackPanel>
-                    </ScrollViewer>
-                </TabItem>
-
-                <!-- SAMSUNG -->
-                <TabItem Header="SAMSUNG">
-                    <StackPanel Margin="16">
-
-                        <TextBlock Text="SAMSUNG TOOLS"
-                                   Foreground="#58A6FF"
-                                   FontWeight="Bold"
-                                   Margin="0,0,0,12"/>
-
-                        <UniformGrid Columns="2">
-                            <Button Content="Read Info"
-                                    Click="ReadInfo_Click"
-                                    Style="{StaticResource ToolButton}"/>
-
-                            <Button Content="Restart"
-                                    Click="Restart_Click"
-                                    Style="{StaticResource ToolButton}"/>
-
-                            <Button Content="Power Off"
-                                    Click="PowerOff_Click"
-                                    Style="{StaticResource ToolButton}"/>
-
-                            <Button Content="Download Mode"
-                                    Click="DownloadMode_Click"
-                                    Style="{StaticResource ToolButton}"/>
-
-                            <Button Content="Detect Mode"
-                                    Click="ScanADB_Click"
-                                    Style="{StaticResource ToolButton}"/>
-                        </UniformGrid>
-
-                    </StackPanel>
-                </TabItem>
-
-                <!-- MEDIATEK -->
-                <TabItem Header="MEDIATEK">
-                    <StackPanel Margin="16">
-
-                        <TextBlock Text="MEDIATEK TOOLS"
-                                   Foreground="#58A6FF"
-                                   FontWeight="Bold"
-                                   Margin="0,0,0,12"/>
-
-                        <UniformGrid Columns="2">
-                            <Button Content="Read Info"
-                                    Click="ReadInfo_Click"
-                                    Style="{StaticResource ToolButton}"/>
-
-                            <Button Content="Restart"
-                                    Click="Restart_Click"
-                                    Style="{StaticResource ToolButton}"/>
-
-                            <Button Content="Power Off"
-                                    Click="PowerOff_Click"
-                                    Style="{StaticResource ToolButton}"/>
-
-                            <Button Content="Detect BROM"
-                                    Click="DetectBrom_Click"
-                                    Style="{StaticResource ToolButton}"/>
-
-                            <Button Content="Detect Preloader"
-                                    Click="DetectPreloader_Click"
-                                    Style="{StaticResource ToolButton}"/>
-                        </UniformGrid>
-
-                    </StackPanel>
-                </TabItem>
-
-            </TabControl>
-
-            <TextBlock Grid.Row="2"
-                       Text="MDX Tool | Mobile Device Service Utility"
-                       Foreground="#6E7681"
-                       FontSize="10"
-                       VerticalAlignment="Center"/>
-
+        <Grid Grid.ColumnSpan="2" Margin="0,0,0,18">
+            <StackPanel>
+                <TextBlock Text="MDX TOOL" FontSize="26" FontWeight="Bold" Foreground="#58A6FF"/>
+                <TextBlock Text="Mobile Device eXpert Tool" Foreground="#8B949E" FontSize="12" Margin="0,2,0,0"/>
+            </StackPanel>
+            <StackPanel HorizontalAlignment="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="BETA" Foreground="#F2CC60" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,14,0"/>
+                <TextBlock Text="v0.1.0-beta" Foreground="#8B949E" VerticalAlignment="Center"/>
+            </StackPanel>
         </Grid>
 
-        <!-- Terminal -->
-        <Border Grid.Column="1"
-                Background="#010409"
-                BorderBrush="#30363D"
-                BorderThickness="1"
-                CornerRadius="8"
-                Padding="12">
+        <Border Grid.Row="1" Grid.Column="0" Background="#161B22" BorderBrush="#30363D" BorderThickness="1" CornerRadius="8" Padding="18" Margin="0,0,16,0">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock Text="DEVICE CONNECTION" Style="{StaticResource SectionTitle}"/>
+                    <Border Background="#21262D" BorderBrush="#30363D" BorderThickness="1" CornerRadius="6" Padding="14" Margin="0,0,0,18">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock x:Name="DeviceStatus" Text="No device scanned" FontSize="15" FontWeight="SemiBold" Foreground="#8B949E"/>
+                                <TextBlock x:Name="DeviceHint" Text="Connect an Android device with USB debugging enabled." Foreground="#8B949E" TextWrapping="Wrap" Margin="0,5,0,0"/>
+                            </StackPanel>
+                            <Button x:Name="ScanButton" Grid.Column="1" Content="SCAN DEVICES" Click="ScanADB_Click" Style="{StaticResource PrimaryButton}" Margin="14,0,0,0"/>
+                        </Grid>
+                    </Border>
 
-            <Grid>
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="35"/>
-                    <RowDefinition Height="*"/>
-                    <RowDefinition Height="35"/>
-                </Grid.RowDefinitions>
+                     <TextBlock Text="GENERAL ADB TOOLS" Style="{StaticResource SectionTitle}"/>
+                    <UniformGrid Columns="2" Margin="0,0,0,8">
+                         <Button Click="ReadInfo_Click" Style="{StaticResource NavigationButton}">
+                             <StackPanel Orientation="Horizontal">
+                                 <TextBlock Text="ⓘ" FontFamily="Segoe UI Symbol" FontSize="17" Width="24" Foreground="#79C0FF" VerticalAlignment="Center"/>
+                                 <TextBlock Text="Read device info" VerticalAlignment="Center"/>
+                             </StackPanel>
+                         </Button>
+                         <Button Click="Restart_Click" Style="{StaticResource NavigationButton}">
+                             <StackPanel Orientation="Horizontal">
+                                 <TextBlock Text="↻" FontFamily="Segoe UI Symbol" FontSize="19" Width="24" Foreground="#79C0FF" VerticalAlignment="Center"/>
+                                 <TextBlock Text="Restart device" VerticalAlignment="Center"/>
+                             </StackPanel>
+                         </Button>
+                         <Button Click="PowerOff_Click" Style="{StaticResource NavigationButton}">
+                             <StackPanel Orientation="Horizontal">
+                                 <TextBlock Text="⏻" FontFamily="Segoe UI Symbol" FontSize="18" Width="24" Foreground="#F2CC60" VerticalAlignment="Center"/>
+                                 <TextBlock Text="Power off device" VerticalAlignment="Center"/>
+                             </StackPanel>
+                         </Button>
+                         <Button Click="ScanADB_Click" Style="{StaticResource NavigationButton}">
+                             <StackPanel Orientation="Horizontal">
+                                 <TextBlock Text="⌕" FontFamily="Segoe UI Symbol" FontSize="20" Width="24" Foreground="#79C0FF" VerticalAlignment="Center"/>
+                                 <TextBlock Text="Scan devices" VerticalAlignment="Center"/>
+                             </StackPanel>
+                         </Button>
+                    </UniformGrid>
 
-                <DockPanel Grid.Row="0">
-                    <TextBlock Text="TERMINAL"
-                               Foreground="#58A6FF"
-                               FontWeight="Bold"
-                               VerticalAlignment="Center"/>
+                     <Border Height="1" Background="#30363D" Margin="0,6,0,14"/>
+                     <TextBlock Text="SAMSUNG ADB TOOLS" Style="{StaticResource SectionTitle}" Margin="0,0,0,10"/>
+                    <UniformGrid Columns="2" Margin="0,0,0,8">
+                         <Button Click="DownloadMode_Click" Style="{StaticResource NavigationButton}">
+                             <StackPanel Orientation="Horizontal">
+                                 <TextBlock Text="⇩" FontFamily="Segoe UI Symbol" FontSize="19" Width="24" Foreground="#F2CC60" VerticalAlignment="Center"/>
+                                 <TextBlock Text="Download mode" VerticalAlignment="Center"/>
+                             </StackPanel>
+                         </Button>
+                    </UniformGrid>
 
-                    <Button Content="CLEAR"
-                            DockPanel.Dock="Right"
-                            Click="ClearTerminal_Click"
-                            Background="#21262D"
-                            Foreground="#C9D1D9"
-                            BorderThickness="0"
-                            Padding="10,4"/>
-                </DockPanel>
-
-                <TextBox x:Name="TerminalOutput"
-                         Grid.Row="1"
-                         Background="#010409"
-                         Foreground="#A5D6FF"
-                         BorderThickness="0"
-                         FontFamily="Consolas"
-                         FontSize="12"
-                         IsReadOnly="True"
-                         AcceptsReturn="True"
-                         TextWrapping="Wrap"
-                         VerticalScrollBarVisibility="Auto"
-                         HorizontalScrollBarVisibility="Auto"/>
-
-                <TextBlock Grid.Row="2"
-                           Text="● SYSTEM READY"
-                           Foreground="#3FB950"
-                           FontSize="11"
-                           VerticalAlignment="Center"/>
-            </Grid>
-
+                    <Border Background="#1C2128" BorderBrush="#30363D" BorderThickness="1" CornerRadius="6" Padding="14" Margin="0,12,0,0">
+                        <StackPanel>
+                            <TextBlock Text="MediaTek tools" FontWeight="SemiBold" Foreground="#C9D1D9"/>
+                            <TextBlock Text="BROM and Preloader detection are not included in this beta. No unsupported operation is presented as available." Foreground="#8B949E" TextWrapping="Wrap" Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
         </Border>
 
+        <Border Grid.Row="1" Grid.Column="1" Background="#010409" BorderBrush="#30363D" BorderThickness="1" CornerRadius="8" Padding="14">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <DockPanel Grid.Row="0" Margin="0,0,0,12">
+                    <TextBlock Text="OPERATION LOG" Foreground="#58A6FF" FontWeight="Bold" VerticalAlignment="Center"/>
+                    <Button Content="CLEAR" DockPanel.Dock="Right" Click="ClearTerminal_Click" Background="#21262D" Foreground="#C9D1D9" BorderBrush="#30363D" Padding="10,4"/>
+                </DockPanel>
+                <Border Grid.Row="1" Background="#161B22" CornerRadius="4" Padding="10" Margin="0,0,0,10">
+                    <StackPanel>
+                        <TextBlock Text="BUNDLED ADB" Foreground="#8B949E" FontSize="10" FontWeight="Bold"/>
+                        <TextBlock x:Name="AdbStatus" Text="Checking…" Foreground="#F2CC60" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Border>
+                <TextBox x:Name="TerminalOutput" Grid.Row="2" Background="#010409" Foreground="#A5D6FF" BorderThickness="0" FontFamily="Consolas" FontSize="12" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"/>
+                <TextBlock x:Name="OperationStatus" Grid.Row="3" Text="● READY" Foreground="#3FB950" FontSize="11" VerticalAlignment="Center" Margin="0,10,0,0"/>
+            </Grid>
+        </Border>
+
+        <TextBlock Grid.Row="2" Grid.ColumnSpan="2" Text="MDX Tool | Local ADB utility for Windows" Foreground="#6E7681" FontSize="10" Margin="0,12,0,0"/>
     </Grid>
 </Window>

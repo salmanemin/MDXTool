@@ -5,275 +5,221 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Media;
+using MDXTool.Services;
 
 namespace MDXTool
 {
     public partial class MainWindow : Window
     {
-        private string? ConnectedDevice;
+        private readonly AdbService _adbService = new();
+        private readonly CancellationTokenSource _shutdown = new();
+        private bool _isBusy;
+        private string? _connectedDevice;
 
         public MainWindow()
         {
             InitializeComponent();
-
-            Log("MDX Tool initialized.");
-            Log("Waiting for device connection...");
+            Closed += (_, _) => _shutdown.Cancel();
+            Loaded += async (_, _) => await InitializeAsync();
         }
 
-        // TERMINAL LOG
-        private void Log(string message)
+        private async Task InitializeAsync()
         {
-            Dispatcher.Invoke(() =>
+            if (!_adbService.IsAvailable)
             {
-                TerminalOutput.AppendText(
-                    $"[{DateTime.Now:HH:mm:ss}] {message}\n"
-                );
-
-                TerminalOutput.ScrollToEnd();
-            });
-        }
-
-        // FIND ADB
-        private string GetAdbPath()
-        {
-            string localAdb = Path.Combine(
-                AppDomain.CurrentDomain.BaseDirectory,
-                "platform-tools",
-                "adb.exe"
-            );
-
-            if (File.Exists(localAdb))
-                return localAdb;
-
-            return "adb.exe";
-        }
-
-        // EXECUTE ADB COMMAND
-        private async Task<string> RunAdbAsync(params string[] arguments)
-        {
-            string adbPath = GetAdbPath();
-
-            var startInfo = new ProcessStartInfo
-            {
-                FileName = adbPath,
-                WorkingDirectory = AppDomain.CurrentDomain.BaseDirectory,
-                RedirectStandardOutput = true,
-                RedirectStandardError = true,
-                UseShellExecute = false,
-                CreateNoWindow = true
-            };
-
-            foreach (string argument in arguments)
-            {
-                startInfo.ArgumentList.Add(argument);
+                AdbStatus.Text = $"ADB is not bundled. Expected: {_adbService.AdbPath}";
+                AdbStatus.Foreground = Brushes.OrangeRed;
+                Log("Bundled ADB is unavailable. Add the official Windows platform-tools files to platform-tools.");
+                return;
             }
 
-            using Process process = new Process
-            {
-                StartInfo = startInfo
-            };
-
-            Log("> adb " + string.Join(" ", arguments));
-
-            process.Start();
-
-            Task<string> outputTask =
-                process.StandardOutput.ReadToEndAsync();
-
-            Task<string> errorTask =
-                process.StandardError.ReadToEndAsync();
-
-            await process.WaitForExitAsync();
-
-            string output = await outputTask;
-            string error = await errorTask;
-
-            if (!string.IsNullOrWhiteSpace(output))
-                Log(output.Trim());
-
-            if (!string.IsNullOrWhiteSpace(error))
-                Log("ERROR: " + error.Trim());
-
-            Log($"Exit code: {process.ExitCode}");
-
-            return output;
+            AdbStatus.Text = $"Ready · {_adbService.AdbPath}";
+            AdbStatus.Foreground = Brushes.LightGreen;
+            Log("MDX Tool initialized with bundled ADB.");
+            Log("Connect a device, then select Scan devices.");
+        await RefreshDeviceAsync();
         }
 
-        // CHECK CONNECTED DEVICE
-        private async Task<bool> CheckDeviceAsync()
+        private void Log(string message)
         {
-            Log("Checking connected devices...");
+            TerminalOutput.AppendText($"[{DateTime.Now:HH:mm:ss}] {message}{Environment.NewLine}");
+            TerminalOutput.ScrollToEnd();
+        }
 
-            string output = await RunAdbAsync("devices");
+        private async Task<AdbCommandResult?> RunAdbAsync(params string[] arguments)
+        {
+            Log("> adb " + string.Join(" ", arguments));
+            AdbCommandResult result = await _adbService.RunAsync(arguments, cancellationToken: _shutdown.Token);
 
-            var deviceLine = output
-                .Split('\n')
-                .Select(line => line.Trim())
-                .FirstOrDefault(line =>
-                    line.EndsWith("\tdevice") ||
-                    line.EndsWith(" device"));
-
-            if (deviceLine == null)
+            if (!string.IsNullOrWhiteSpace(result.StandardOutput))
             {
-                ConnectedDevice = null;
+                Log(result.StandardOutput.TrimEnd());
+            }
 
-                DeviceStatus.Text = "No authorized device detected";
-                DeviceStatus.Foreground = Brushes.OrangeRed;
+            if (!string.IsNullOrWhiteSpace(result.StandardError))
+            {
+                Log("ERROR: " + result.StandardError.TrimEnd());
+            }
 
-                Log("No authorized ADB device found.");
+            if (result.TimedOut)
+            {
+                Log("ERROR: ADB timed out after 15 seconds.");
+            }
+            else
+            {
+                Log($"Exit code: {result.ExitCode}");
+            }
 
+            return result;
+        }
+
+        private async Task<bool> RefreshDeviceAsync()
+        {
+            AdbCommandResult? result = await RunAdbAsync("devices");
+            if (result is null || !result.Succeeded)
+            {
+                SetDisconnected("ADB could not query devices.", "Check the bundled platform-tools files and operation log.");
                 return false;
             }
 
-            ConnectedDevice = deviceLine.Split(
-                new[] { '\t', ' ' },
-                StringSplitOptions.RemoveEmptyEntries
-            )[0];
+            var devices = result.StandardOutput
+                .Split(['\r', '\n'], StringSplitOptions.RemoveEmptyEntries)
+                .Select(line => line.Trim())
+                .Where(line => !line.StartsWith("List of devices", StringComparison.OrdinalIgnoreCase))
+                .Select(line => line.Split(['\t', ' '], StringSplitOptions.RemoveEmptyEntries))
+                .Where(parts => parts.Length >= 2)
+                .Select(parts => new AdbDevice(parts[0], parts[1]))
+                .ToArray();
 
-            DeviceStatus.Text = "Connected: " + ConnectedDevice;
-            DeviceStatus.Foreground = Brushes.LightGreen;
-
-            Log("Device connected: " + ConnectedDevice);
-
-            return true;
-        }
-
-        // ADB SCANNER
-        private async void ScanADB_Click(
-            object sender,
-            RoutedEventArgs e)
-        {
-            Log("Starting ADB scan...");
-
-            await CheckDeviceAsync();
-        }
-
-        // READ DEVICE INFO
-        private async void ReadInfo_Click(
-            object sender,
-            RoutedEventArgs e)
-        {
-            if (!await CheckDeviceAsync())
-                return;
-
-            Log("Reading device information...");
-
-            string[] properties =
+            AdbDevice? authorized = devices.FirstOrDefault(device => device.IsAuthorized);
+            if (authorized is not null)
             {
-                "ro.product.model",
-                "ro.product.manufacturer",
-                "ro.build.version.release",
-                "ro.build.version.sdk",
-                "ro.product.device",
-                "ro.serialno"
-            };
-
-            foreach (string property in properties)
-            {
-                Log(property + ":");
-
-                await RunAdbAsync(
-                    "shell",
-                    "getprop",
-                    property
-                );
+                _connectedDevice = authorized.Serial;
+                DeviceStatus.Text = $"Connected · {_connectedDevice}";
+                DeviceHint.Text = "Authorized and ready for ADB operations.";
+                DeviceStatus.Foreground = Brushes.LightGreen;
+                Log($"Authorized device found: {_connectedDevice}");
+                return true;
             }
 
-            Log("Device information read completed.");
+            AdbDevice? unavailable = devices.FirstOrDefault();
+            _connectedDevice = null;
+            if (unavailable is not null)
+            {
+                string state = unavailable.State.Equals("unauthorized", StringComparison.OrdinalIgnoreCase)
+                    ? "Unauthorized"
+                    : unavailable.State.Equals("offline", StringComparison.OrdinalIgnoreCase)
+                        ? "Offline"
+                        : unavailable.State;
+                SetDisconnected($"Device {state.ToLowerInvariant()}", "Unlock the device and accept the USB debugging prompt.");
+                Log($"Device {unavailable.Serial} is {unavailable.State}; an authorized device is required.");
+            }
+            else
+            {
+                SetDisconnected("No device connected", "Connect an Android device with USB debugging enabled.");
+                Log("No connected Android devices found.");
+            }
+
+            return false;
         }
 
-        // RESTART
-        private async void Restart_Click(
-            object sender,
-            RoutedEventArgs e)
+        private void SetDisconnected(string status, string hint)
         {
-            if (!await CheckDeviceAsync())
-                return;
-
-            Log("Restarting device...");
-
-            await RunAdbAsync("reboot");
+            DeviceStatus.Text = status;
+            DeviceHint.Text = hint;
+            DeviceStatus.Foreground = Brushes.Orange;
         }
 
-        // POWER OFF
-        private async void PowerOff_Click(
-            object sender,
-            RoutedEventArgs e)
+        private async Task ExecuteAsync(string operation, Func<Task> action)
         {
-            if (!await CheckDeviceAsync())
+            if (_isBusy)
+            {
                 return;
+            }
 
-            MessageBoxResult result = MessageBox.Show(
-                "Are you sure you want to power off the device?",
-                "MDX Tool",
-                MessageBoxButton.YesNo,
-                MessageBoxImage.Warning
-            );
-
-            if (result != MessageBoxResult.Yes)
-                return;
-
-            Log("Sending power off command...");
-
-            await RunAdbAsync(
-                "shell",
-                "reboot",
-                "-p"
-            );
+            _isBusy = true;
+            ScanButton.IsEnabled = false;
+            OperationStatus.Text = $"● {operation.ToUpperInvariant()}…";
+            OperationStatus.Foreground = Brushes.Gold;
+            try
+            {
+                await action();
+                OperationStatus.Text = "● READY";
+                OperationStatus.Foreground = Brushes.LightGreen;
+            }
+            catch (OperationCanceledException)
+            {
+                Log("Operation cancelled.");
+                OperationStatus.Text = "● CANCELLED";
+                OperationStatus.Foreground = Brushes.Orange;
+            }
+            catch (Exception exception)
+            {
+                Log("ERROR: " + exception.Message);
+                OperationStatus.Text = "● OPERATION FAILED";
+                OperationStatus.Foreground = Brushes.OrangeRed;
+            }
+            finally
+            {
+                _isBusy = false;
+                ScanButton.IsEnabled = true;
+            }
         }
 
-        // SAMSUNG DOWNLOAD MODE
-        private async void DownloadMode_Click(
-            object sender,
-            RoutedEventArgs e)
-        {
-            if (!await CheckDeviceAsync())
-                return;
+        private async void ScanADB_Click(object sender, RoutedEventArgs e) =>
+            await ExecuteAsync("Scanning", async () =>
+            {
+                Log("Scanning for Android devices...");
+                await RefreshDeviceAsync();
+            });
 
-            MessageBoxResult result = MessageBox.Show(
-                "Restart the device into Samsung Download Mode?",
-                "MDX Tool",
-                MessageBoxButton.YesNo,
-                MessageBoxImage.Warning
-            );
+        private async void ReadInfo_Click(object sender, RoutedEventArgs e) =>
+            await ExecuteAsync("Reading device info", async () =>
+            {
+                if (!await RefreshDeviceAsync()) return;
+                Log($"Reading information from {_connectedDevice}...");
+                string[] properties = [
+                    "ro.product.model", "ro.product.manufacturer", "ro.build.version.release",
+                    "ro.build.version.sdk", "ro.product.device", "ro.serialno"];
+                foreach (string property in properties)
+                {
+                    AdbCommandResult? result = await RunAdbAsync("shell", "getprop", property);
+                    if (result is { Succeeded: true } && !string.IsNullOrWhiteSpace(result.StandardOutput))
+                    {
+                        Log($"{property}: {result.StandardOutput.Trim()}");
+                    }
+                }
+            });
 
-            if (result != MessageBoxResult.Yes)
-                return;
+        private async void Restart_Click(object sender, RoutedEventArgs e) =>
+            await ExecuteAsync("Restarting", async () =>
+            {
+                if (!await RefreshDeviceAsync()) return;
+                await RunAdbAsync("reboot");
+            });
 
-            Log("Requesting Download Mode...");
+        private async void PowerOff_Click(object sender, RoutedEventArgs e) =>
+            await ExecuteAsync("Powering off", async () =>
+            {
+                if (!await RefreshDeviceAsync()) return;
+                if (MessageBox.Show("Power off the connected Android device?", "MDX Tool", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes)
+                    return;
+                await RunAdbAsync("shell", "reboot", "-p");
+            });
 
-            await RunAdbAsync(
-                "reboot",
-                "download"
-            );
-        }
+        private async void DownloadMode_Click(object sender, RoutedEventArgs e) =>
+            await ExecuteAsync("Entering download mode", async () =>
+            {
+                if (!await RefreshDeviceAsync()) return;
+                if (MessageBox.Show("Restart the device into Samsung Download Mode?", "MDX Tool", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes)
+                    return;
+                await RunAdbAsync("reboot", "download");
+            });
 
-        // MEDIATEK BROM
-        private void DetectBrom_Click(
-            object sender,
-            RoutedEventArgs e)
-        {
-            Log("MediaTek BROM detection is not implemented yet.");
-            Log("USB detection support will be added in a future update.");
-        }
-
-        // MEDIATEK PRELOADER
-        private void DetectPreloader_Click(
-            object sender,
-            RoutedEventArgs e)
-        {
-            Log("MediaTek Preloader detection is not implemented yet.");
-            Log("USB detection support will be added in a future update.");
-        }
-
-        // CLEAR TERMINAL
-        private void ClearTerminal_Click(
-            object sender,
-            RoutedEventArgs e)
+        private void ClearTerminal_Click(object sender, RoutedEventArgs e)
         {
             TerminalOutput.Clear();
-
-            Log("Terminal cleared.");
+            Log("Operation log cleared.");
         }
     }
 }

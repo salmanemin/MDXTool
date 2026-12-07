@@ -6,6 +6,21 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
+    <AssemblyName>MDXTool</AssemblyName>
+    <RootNamespace>MDXTool</RootNamespace>
+    <ApplicationIcon>Assets\MDXTool.ico</ApplicationIcon>
+    <Version>0.1.0-beta</Version>
+    <AssemblyVersion>0.1.0.0</AssemblyVersion>
+    <FileVersion>0.1.0.0</FileVersion>
+    <InformationalVersion>0.1.0-beta</InformationalVersion>
+    <Authors>MDX Tool contributors</Authors>
+    <Description>Open-source Windows utility for basic Android ADB device servicing.</Description>
+    <Copyright>Copyright © MDX Tool contributors</Copyright>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="Assets\MDXTool.ico" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Always" />
+    <Content Include="platform-tools\**\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Always" />
+  </ItemGroup>
 
 </Project>
